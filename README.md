@@ -10,7 +10,7 @@ https://bmi-cal-manoj.netlify.app/
 ## 📂 GitHub Repository
 
 **🔗 Repository:**
-https://github.com/Manoj1234-bot/bmi-calculator
+https://github.com/Manoj1234-bot/bml-calculator
 
 
 ## ✨ Features
