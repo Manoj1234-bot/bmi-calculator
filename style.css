@@ -1,0 +1,276 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.calc-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 32px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+  font-size: 22px;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.unit-toggle {
+  display: flex;
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.unit-btn {
+  flex: 1;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.unit-btn.active {
+  background: #ffffff;
+  color: #f5576c;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #f5576c;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  min-height: 18px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+button {
+  flex: 1;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+#calcBtn {
+  background: #f5576c;
+  color: white;
+}
+
+#calcBtn:hover {
+  opacity: 0.9;
+}
+
+#calcBtn:active {
+  transform: scale(0.97);
+}
+
+#resetBtn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+#resetBtn:hover {
+  background: #e5e7eb;
+}
+
+.result-box {
+  margin-top: 24px;
+  text-align: center;
+  display: none;
+}
+
+.result-box.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.bmi-number {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1;
+}
+
+.bmi-category {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+
+.bmi-category.underweight { color: #2563eb; }
+.bmi-category.normal { color: #16a34a; }
+.bmi-category.overweight { color: #ea580c; }
+.bmi-category.obese { color: #dc2626; }
+
+.bmi-scale {
+  margin-top: 8px;
+}
+
+.scale-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 6px;
+  overflow: visible;
+  display: flex;
+}
+
+.scale-segment {
+  flex: 1;
+  height: 100%;
+}
+
+.scale-segment.underweight { background: #60a5fa; border-radius: 6px 0 0 6px; }
+.scale-segment.normal { background: #4ade80; }
+.scale-segment.overweight { background: #fb923c; }
+.scale-segment.obese { background: #f87171; border-radius: 0 6px 6px 0; }
+
+.scale-pointer {
+  position: absolute;
+  top: -6px;
+  width: 3px;
+  height: 22px;
+  background: #1f2937;
+  border-radius: 2px;
+  left: 0%;
+  transition: left 0.4s ease;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.scale-labels span {
+  flex: 1;
+  text-align: center;
+}
+
+.credit {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.credit strong {
+  color: #4b5563;
+}
+
+.advice-btn {
+  width: 100%;
+  margin-top: 22px;
+  background: #fdf2f4;
+  color: #f5576c;
+  border: 2px solid #fbd5db;
+}
+
+.advice-btn:hover {
+  background: #fbe4e8;
+}
+
+.advice-box {
+  display: none;
+  margin-top: 14px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: left;
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.advice-box.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.advice-box strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.advice-box ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+.advice-box li {
+  margin-bottom: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
